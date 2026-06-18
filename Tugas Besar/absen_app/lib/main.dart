@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'awal/awal.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://lebgggumgjdiyigvsxvm.supabase.co',
+    anonKey: 'sb_publishable_V2-H9IVI_4aKJtfvkndQxw_ZmcM0rUs',
+  );
+
   runApp(const EAbsensiApp());
 }
 
@@ -15,7 +23,7 @@ class EAbsensiApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primarySwatch: Colors.blue,
-        scaffoldBackgroundColor: const Color(0xfff4f4f4),
+        scaffoldBackgroundColor: const Color(0xffd5dde3),
       ),
       home: const AwalPage(),
     );
